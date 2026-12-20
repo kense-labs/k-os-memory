@@ -1,7 +1,7 @@
 namespace os_memory;
 
 import std;
-import .internal.core;
+import .internal.os_memory_core;
 
 struct MemSnapshot {
     ok:             bool = false,
@@ -28,6 +28,6 @@ fn memory_stats(supported: bool, total_mb: i64, used_mb: i64, avail_mb: i64) -> 
     if used_mb > total_mb || avail_mb > total_mb {
         return MemSnapshot { ok: false, rc: 2, .. };
     }
-    let pm = core::usage_permille(used_mb, total_mb);
+    let pm = os_memory_core::usage_permille(used_mb, total_mb);
     return MemSnapshot { ok: true, rc: 0, total_mb: total_mb, used_mb: used_mb, avail_mb: avail_mb, usage_permille: pm };
 }

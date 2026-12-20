@@ -1,4 +1,4 @@
-namespace core;
+namespace os_memory_core;
 
 import std;
 
