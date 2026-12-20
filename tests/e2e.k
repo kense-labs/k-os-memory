@@ -11,5 +11,8 @@ fn main() {
 
     let bad = os_memory::memory_stats(true, 1000, 500, 1200);
     assert(!bad.ok && bad.rc == 2);
+    assert(os_memory::memory_diagnostic(99) == "inconsistent memory counters");
+    let e2 = os_memory::memory_stats(true, 0, 0, 0);
+    assert(!e2.ok && e2.rc == 2);
     print("E2E OK");
 }
