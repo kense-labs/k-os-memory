@@ -12,13 +12,13 @@ struct MemSnapshot {
     usage_permille: i64  = 0,
 }
 
-fn memory_diagnostic(rc: i64) -> const u8[:] {
+inline fn memory_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     if rc == 1 { return "platform memory telemetry unavailable"; }
     return "inconsistent memory counters";
 }
 
-fn memory_stats(supported: bool, total_mb: i64, used_mb: i64, avail_mb: i64) -> MemSnapshot {
+inline fn memory_stats(supported: bool, total_mb: i64, used_mb: i64, avail_mb: i64) -> MemSnapshot {
     if !supported {
         return MemSnapshot { ok: false, rc: 1, .. };
     }
